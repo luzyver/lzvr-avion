@@ -3,7 +3,7 @@ module github.com/luzyver/lzvr-avion
 go 1.27.3
 
 require (
-	github.com/emersion/go-imap/v2 v2.0.0-beta.8
+	github.com/emersion/go-imap/v2 v2.0.0-beta.9
 	github.com/emersion/go-message v0.18.2
 	github.com/go-sql-driver/mysql v1.10.1
 	github.com/microcosm-cc/bluemonday v1.0.27

@@ -22,6 +22,6 @@
     "#lib/*": "./src/lib/*"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.80.0"
+    "@lucide/svelte": "^1.88.0"
   }
 }

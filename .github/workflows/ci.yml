@@ -1,0 +1,46 @@
+# Check pull requests and pushes to branches other than master.
+# On master, release.yml calls this workflow before publishing a release.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [master]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # Build the frontend first so Go can embed web/build.
+      - name: Frontend
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run check
+          npm run build
+
+      - name: Go
+        run: |
+          go vet ./...
+          go test ./...
+          CGO_ENABLED=0 go build -o /dev/null ./cmd/avion

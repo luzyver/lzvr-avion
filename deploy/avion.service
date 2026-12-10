@@ -1,0 +1,37 @@
+[Unit]
+Description=Avion mail server administration panel
+After=network-online.target mariadb.service
+Wants=network-online.target
+
+[Service]
+# Run as vmail, which owns /var/vmail, to measure and delete Maildirs without
+# sudo. Use the postdrop group to read the mail queue with postqueue -j.
+User=vmail
+Group=vmail
+SupplementaryGroups=postdrop
+EnvironmentFile=/etc/avion/avion.env
+ExecStart=/usr/local/bin/avion serve
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/vmail
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+# postqueue needs AF_NETLINK to enumerate network interfaces via getifaddrs.
+# If the lookup fails, the panel cannot report the queue status.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

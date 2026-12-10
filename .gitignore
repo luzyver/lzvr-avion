@@ -1,0 +1,17 @@
+# Compiled binaries
+/avion
+/avion.exe
+
+# Web build output and dependencies
+/web/node_modules/
+/web/.svelte-kit/
+/web/build/*
+!/web/build/.gitkeep
+
+.impeccable/
+
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example

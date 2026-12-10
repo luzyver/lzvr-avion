@@ -1,0 +1,497 @@
+/* Workspace colors are shared by the panel and webmail. */
+:root {
+	--rail: #eff2eb;
+	--accent: #215643;
+	--action: #215643;
+	--action-hover: #164231;
+	--navy: #20332b;
+	--blue: #276047;
+	--red: #aa3b33;
+	--red-dark: #89332e;
+	--ground: #f7f8f3;
+	--surface: #fff;
+	--ink: #1f3029;
+	--ink-2: #516057;
+	--off: #626d65;
+	--line: #ced6cd;
+	--line-soft: #e1e6de;
+	--selected: #e4efe5;
+	--danger-line: #e2c3bd;
+	color-scheme: light;
+	caret-color: var(--accent);
+	scrollbar-color: #a8b3a8 var(--ground);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: 'Libre Franklin Variable', system-ui, sans-serif;
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--ink);
+	background: var(--ground);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+}
+
+::selection {
+	background: var(--blue);
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+h1 {
+	font-family: inherit;
+	font-size: clamp(30px, 3.2vw, 44px);
+	letter-spacing: -.035em;
+	font-weight: 650;
+	margin: 0;
+	line-height: 1.1;
+}
+
+h2 {
+	font-size: 18px;
+	font-weight: 700;
+	margin: 0 0 2px;
+	overflow-wrap: anywhere;
+}
+
+h3 {
+	font-size: 13px;
+	font-weight: 700;
+	margin: 20px 0 8px;
+}
+
+a {
+	color: var(--blue);
+}
+
+/* ---- page frame: title row, then table and side panel ---- */
+
+.page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: clamp(28px, 4vw, 58px) clamp(20px, 5vw, 80px) 48px;
+}
+
+.page > .head {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px;
+	border-bottom: 1px solid var(--line);
+	padding: 4px 0 22px;
+}
+
+.head p {
+	margin: 4px 0 0;
+	color: var(--ink-2);
+}
+
+.head .sp {
+	flex: 1;
+}
+
+.page > .wide {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 960px) {
+	.page {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 20px 16px 32px;
+	}
+}
+
+/* ---- controls ---- */
+
+input,
+select,
+textarea,
+button {
+	font: inherit;
+	color: var(--ink);
+}
+
+input,
+select,
+textarea {
+	padding: 8px 12px;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	background: var(--surface);
+	min-width: 0;
+}
+
+textarea {
+	resize: vertical;
+	line-height: 1.45;
+}
+
+input::placeholder {
+	color: var(--off);
+}
+
+input[type='search'] {
+	width: min(240px, 100%);
+}
+
+input[type='checkbox'] {
+	width: 16px;
+	height: 16px;
+	margin: 3px 0 0;
+	accent-color: var(--blue);
+}
+
+/* Buttons and links that perform an action share the same surface. */
+button, .action {
+	cursor: pointer;
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	background: var(--rail);
+	color: var(--ink);
+	padding: 8px 13px;
+	font-weight: 550;
+}
+
+.action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	text-decoration: none;
+	font-size: 13px;
+	line-height: 1.35;
+	min-height: 34px;
+}
+
+button:where(:enabled:hover),
+a.action:hover,
+label.action:not(:has(input:disabled)):hover {
+	border-color: var(--blue);
+	background-color: var(--selected);
+}
+
+button:where(:enabled:active), a.action:active {
+	background-color: var(--line-soft);
+}
+
+button.primary {
+	background: var(--action);
+	border-color: var(--action);
+	color: white;
+	font-weight: 600;
+}
+
+button.primary:enabled:hover, button.primary:enabled:active {
+	background: var(--action-hover);
+	border-color: var(--action-hover);
+}
+
+button.danger {
+	color: var(--red-dark);
+	background: #fff5f2;
+	border-color: var(--danger-line);
+}
+
+button.danger:enabled:hover {
+	border-color: var(--red);
+	background: #f9e6e1;
+}
+
+button.confirm-danger:enabled {
+	background: var(--red-dark);
+	border-color: var(--red-dark);
+	color: white;
+}
+
+button.confirm-danger:enabled:hover {
+	background: var(--red);
+	border-color: var(--red);
+}
+
+button.link {
+	padding: 2px 4px;
+	border-color: transparent;
+	background: transparent;
+	color: var(--blue);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+button.link:enabled:hover { background: var(--selected); }
+
+button:disabled, select:disabled, .action:has(input:disabled) {
+	cursor: not-allowed;
+	color: var(--off);
+	border-color: var(--line-soft);
+	background: var(--ground);
+}
+
+button.primary:disabled { color: white; background: var(--off); border-color: var(--off); }
+button[aria-pressed="true"]:not(.row) { color: var(--accent); background: var(--selected); }
+label.action:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+	.action, .acts button, .row-btns button { min-height: 44px; }
+}
+
+@media (max-width: 600px) {
+	:is(button, .action):has(> .action-caption) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 8px;
+	}
+}
+
+/* ---- table ---- */
+
+.table-wrap {
+	border-radius: 12px;
+	overflow-x: auto;
+	align-self: start;
+	background: var(--surface);
+	border: 1px solid var(--line);
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th {
+	text-align: left;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--ink-2);
+	padding: 13px 16px;
+	background: var(--rail);
+	border-bottom: 1px solid var(--line);
+	white-space: nowrap;
+}
+
+td {
+	padding: 15px 16px;
+	border-bottom: 1px solid var(--line-soft);
+	vertical-align: top;
+}
+
+tr:last-child td {
+	border-bottom: 0;
+}
+
+tbody tr:hover td {
+	background: var(--ground);
+}
+
+tr.sel td,
+tbody tr.sel:hover td {
+	background: var(--selected);
+}
+
+tr.sel td:first-child {
+	font-weight: 700;
+}
+
+th.r,
+td.r {
+	text-align: right;
+}
+
+td.wrap {
+	overflow-wrap: anywhere;
+}
+
+/* A row is picked through this button, so the keyboard can reach it. */
+td button.row {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: inherit;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+td button.row:hover {
+	text-decoration: underline;
+}
+
+.st {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.st.ok {
+	color: var(--blue);
+}
+
+.st.off {
+	color: var(--off);
+}
+
+.st.bad {
+	color: var(--red);
+}
+
+.empty {
+	border-radius: 12px;
+	margin: 0;
+	padding: 28px 20px;
+	color: var(--ink-2);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	align-self: start;
+}
+
+.empty strong {
+	display: block;
+	color: var(--ink);
+	margin-bottom: 4px;
+}
+
+/* ---- side panel ---- */
+
+.panel {
+	border-radius: 12px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	padding: 20px 22px;
+	align-self: start;
+}
+
+.panel h2 { letter-spacing: -.025em; }
+
+.panel > p {
+	margin: 0 0 16px;
+	color: var(--ink-2);
+	font-size: 14px;
+}
+
+.panel dl {
+	margin: 0 0 18px;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 8px 16px;
+	font-size: 14px;
+}
+
+.panel dt {
+	color: var(--ink-2);
+}
+
+.panel dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.acts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-block: 14px;
+	border-block: 1px solid var(--line-soft);
+}
+
+.acts button { display: inline-flex; align-items: center; gap: 8px; }
+
+.panel ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+}
+
+.panel li {
+	padding: 6px 0;
+	border-top: 1px solid var(--line-soft);
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.panel li span {
+	color: var(--ink-2);
+	text-align: right;
+}
+
+/* ---- forms ---- */
+
+form {
+	display: grid;
+	gap: 14px;
+}
+
+.field {
+	display: grid;
+	gap: 5px;
+}
+
+.field label,
+.field .label {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+	width: 100%;
+}
+
+.field small,
+.hint {
+	font-size: 13px;
+	color: var(--ink-2);
+}
+
+.joined {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.joined input {
+	flex: 1;
+}
+
+.check {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: 14px;
+}
+
+.row-btns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.error {
+	margin: 0;
+	padding: 9px 12px;
+	border: 1px solid var(--danger-line);
+	color: var(--red);
+	font-size: 14px;
+	font-weight: 600;
+}
